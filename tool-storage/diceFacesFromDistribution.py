@@ -1,11 +1,12 @@
-distribution = "uniform" # "uniform" or "two fair"
-n = 6
+distribution = "two fair" # "uniform" or "two fair"
+n = 8
+distN = 4
 def solveFromFirst(first,remaining):
     n = len(first)
     currentDist = targetDist[:]
     outp = []
     currentCount = 0
-    while True:
+    while 1:
         i = -1
         for j in range(len(currentDist)):
             if currentDist[j] > 0:
@@ -20,9 +21,7 @@ def solveFromFirst(first,remaining):
             if i+j > 2*n: return False
             currentDist[i+j] -= 1
         if currentCount > remaining: return False
-    if all(i == 0 for i in currentDist):
-        return outp
-    return False
+    return all(i == 0 for i in currentDist) and outp
 
 def solveAllRecurse(cur,n,t):
     if (t < 0): return []
@@ -41,12 +40,14 @@ def solveAllRecurse(cur,n,t):
 if distribution == "two fair":
     targetDist = [0]*(2*n+1)
     c = 1
-    for i in range(2,2*n+1):
+    for i in range(2,2*distN+1):
         targetDist[i] = c
-        if i <= n: c += 1
+        if i <= distN: c += 1
         else: c -= 1
 elif distribution == "uniform":
-    targetDist = [0]+[n//2]*(2*n)
+    targetDist = [0]+[distN//2]*(2*distN)+[0]*(2*n-2*distN)
+if n > distN:
+    for i in range(len(targetDist)): targetDist[i] *= n**2//distN**2
 total = sum(i*j for i,j in enumerate(targetDist))//(n)
 
 def solveAll(n):
