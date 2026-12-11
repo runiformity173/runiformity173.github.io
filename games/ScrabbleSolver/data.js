@@ -1,5 +1,6 @@
 window.idealVowelProportion = 3/7;
 window.idealVowelPunisher = 50;
+window.passesAllowed = false;
 //0.9123778772999969
 let alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const alphabets = (alphabet+alphabet.toLowerCase()).split("");

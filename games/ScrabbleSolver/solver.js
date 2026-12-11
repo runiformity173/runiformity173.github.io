@@ -118,7 +118,7 @@ function findMatches(expression,expressionArr,length,hash) {
     return matches;
 }
 function solveRow(board, index, direction, row, rowRegex, rowHash, handLetters, blanks, bag) {
-    let bestScore = 0;
+    let bestScore = window.passesAllowed ? 0 : -10000;
     let bestWord = [];
     for (let i = 0; i < 15;i++) {
         if (i > 0 && alphabets.includes(row[i-1])) continue; 
@@ -168,7 +168,7 @@ function solveFirstTurn(board,hand,handLetters,blanks,bag) {
     let regexString = "[A-Z]";
     const regexArr = ["[A-Z]"];
     let hashString = ".";
-    let bestScore = 0;
+    let bestScore = -100000;
     let bestWord = [];
     for (let j = 2;j<=hand.length;j++) {
         regexString += "[A-Z]";
@@ -267,6 +267,7 @@ function solveBoard(board, hand) {
         rowRegexes.push(c);
         rowHashes.push(h);
     }
+    console.log(rowRegexes);
     for (let i = 0;i<15;i++) {
         const [a,b] = solveRow(board, i, "col", cols[i], colRegexes[i], colHashes[i], handLetters, blanks, leftInBag);
         const [c,d] = solveRow(board, i, "row", rows[i], rowRegexes[i], rowHashes[i], handLetters, blanks, leftInBag);
