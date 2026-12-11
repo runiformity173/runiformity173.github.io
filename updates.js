@@ -7,7 +7,7 @@ const updates = [
     {
         date: new Date("12/9/2026"),
         title: "Compendium v1.0.0",
-        description: "Formerly SpellList, added feat data",
+        description: "Includes SpellList and feat searching",
     },
     {
         date: new Date("12/11/2026"),
