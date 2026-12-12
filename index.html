@@ -11,20 +11,85 @@
   <meta name="google-site-verification" content="wOtQZi6XXJ9iwX_n9vloYKzPJJZUmhh12DTSKKoLAac" />
   <style>
     body {
-      overflow: hidden;
       font-family: "Verdana", sans-serif;
       font-variant-numeric: lining-nums;
+    }
+    .panel {
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .main-content {
+      max-height: 65vh;
+      overflow-y: auto;
     }
   </style>
 </head>
 
 <body class="bg-dark text-light">
-  <script>
-    
-  </script>
-  <script src="/sharedScripts/loadNavbar.js" defer></script>
+  <div class="container-fluid py-3">
+    <div class="row g-3">
+      <div class="col-12 col-md-4 col-lg-3">
+        <aside class="panel h-100 border border-light">
+          <h4>Navigation</h4>
+          <hr>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link" href="#">Introduction</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Getting Started</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Installation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Configuration</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Documentation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Examples</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Troubleshooting</a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="col-12 col-md-8 col-lg-9">
+        <main class="panel main-content border border-light">
+          <h4>Recent Updates</h4>
+          <ul id="updatesList"></ul>
+        </main>
+      </div>
+
+      <div class="col-12">
+        <footer class="panel border border-light">
+          <h4>Feedback</h4>
+          <p class="mb-1">
+            Feel free to email me with bugs or suggestions for my sites!
+          </p>
+          <a href="mailto:runiformity173@gmail.com">
+            runiformity173@gmail.com
+          </a>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script src="/sharedScripts/loadNavbar.js"></script>
   <script src="/bootstrap.js"></script>
   <script src="updates.js"></script>
+  <script>
+    updates.sort((a,b)=>(b.date.getTime()-a.date.getTime()));
+    for (const {date, title, description} of updates) {
+      console.log(date,title, description);
+      const el = document.createElement("li");
+      el.innerHTML = `${date.toLocaleDateString()}: ${title}<br>&emsp;${description}<br><br>`;
+      document.getElementById("updatesList").appendChild(el);
+    }
+  </script>
 </body>
 
 </html>
