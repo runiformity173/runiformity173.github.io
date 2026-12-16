@@ -39,4 +39,9 @@ const updates = [
         title: "Main Menu v2.0.0",
         description: "Organized links into navbar and navigation panel, added and populated this updates section, and added a feedback section.",
     },
+    {
+        date: new Date("12/16/2026"),
+        title: "Compendium v1.1.0",
+        description: "Added item data, display, and very basic filtering.",
+    },
 ];
