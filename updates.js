@@ -44,4 +44,9 @@ const updates = [
         title: "Compendium v1.1.0",
         description: "Added item data, display, and very basic filtering.",
     },
+    {
+        date: new Date("12/21/2026"),
+        title: "Compendium v1.2.0",
+        description: "Added remaining item filters.",
+    },
 ];
