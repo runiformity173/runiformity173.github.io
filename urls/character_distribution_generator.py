@@ -1,7 +1,7 @@
 
 import pythonEnvironment
 
-# This file was coded with AI
+# This file was coded (mostly) with AI
 import random
 import json
 from collections import Counter
@@ -45,6 +45,7 @@ def main():
                 sample[i] = url
 
         if seen % 100_000 == 0:
+            print(url)
             print(f"Seen: {seen:,}")
 
         # Stop early if you want a bounded streaming pass.
@@ -73,7 +74,7 @@ def main():
 
     # Export results
     with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as f:
-        json.dump({char:count/total for char,count in counts.most_common()},f)
+        json.dump({char:count/total for char,count in counts.most_common()}|{"EOS":SAMPLE_SIZE/total},f)
 
     print(f"\nSaved to {OUTPUT_FILE}")
 
