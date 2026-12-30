@@ -1,4 +1,5 @@
 .DS_Store
-dnd/Notion/__pycache__/
-dnd/Notion/pythonEnvironment.py
+__pycache__/
+pythonEnvironment.py
 .bashrc
+.vscode/
